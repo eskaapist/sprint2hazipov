@@ -1,0 +1,82 @@
+package ru.samsung.gamestudio.screens;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.ScreenUtils;
+
+import ru.samsung.gamestudio.MyGdxGame;
+import ru.samsung.gamestudio.components.MovingBackground;
+import ru.samsung.gamestudio.components.PointCounter;
+import ru.samsung.gamestudio.components.TextButton;
+
+public class ScreenMenu implements Screen {
+    MyGdxGame myGdxGame;
+
+    MovingBackground background;
+    TextButton buttonstart;
+    TextButton buttonexit;
+    public ScreenMenu(MyGdxGame myGdxGame) {
+        this.myGdxGame = myGdxGame;
+        background = new MovingBackground("backgrounds/restart_bg.png");
+        buttonexit = new TextButton(400,200, "exit");
+        buttonstart = new TextButton(400, 400, "start");
+    }
+
+    @Override
+    public void show() {
+
+    }
+
+    @Override
+    public void render(float delta) {
+        if (Gdx.input.justTouched()) {
+
+            Vector3 touch = myGdxGame.camera.unproject(
+                    new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0)
+            );
+
+            if (buttonstart.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenGame);
+            }
+            if (buttonexit.isHit((int) touch.x, (int) touch.y)) {
+                Gdx.app.exit();
+            }
+        }
+        ScreenUtils.clear(1, 0, 0, 1);
+        myGdxGame.camera.update();
+        myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
+        myGdxGame.batch.begin();
+
+        background.draw(myGdxGame.batch);
+        buttonexit.draw(myGdxGame.batch);
+        buttonstart.draw(myGdxGame.batch);
+
+        myGdxGame.batch.end();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+}
